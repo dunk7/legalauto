@@ -1,46 +1,102 @@
-# Getting Started with Create React App
+# Legal Auto Balance Calculator
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A web application that processes bank statement PDFs to calculate account balances and interest up to a specified date of death.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **PDF Upload**: Upload any bank statement PDF
+- **Transaction Extraction**: Automatically extracts credits and debits from PDF
+- **Balance Calculation**: Calculates total balance up to date of death
+- **Interest Calculation**: Applies interest using the formula: `(day of death / total month days) × interest rate × balance`
+- **Transaction Display**: Shows all extracted transactions with dates, descriptions, and amounts
+- **Professional UI**: Clean, responsive design suitable for legal professionals
 
-### `npm start`
+## How to Use
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+1. **Upload PDF**: Select your bank statement PDF file
+2. **Enter Date of Death**: Choose the date of death using the date picker
+3. **Enter Interest Rate**: Input the applicable interest rate as a percentage
+4. **Calculate**: Click the calculate button to process the statement
+5. **Review Results**: View the calculated balance, interest, and total amount
+6. **Examine Transactions**: Review all extracted transactions in chronological order
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Testing
 
-### `npm test`
+To test the application:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. **Start the development server**: `npm start`
+2. **Open in browser**: Navigate to `http://localhost:3000`
+3. **Upload a PDF**: Use any bank statement PDF or create a simple test PDF
+4. **Enter parameters**: Date of death and interest rate
+5. **Calculate**: Click the calculate button to process
 
-### `npm run build`
+## Technical Details
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Interest Calculation Formula
+```
+Interest = (Day of Death / Total Days in Month) × (Interest Rate / 100) × Balance
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### PDF Processing
+- Uses `react-pdf` and `pdfjs-dist` libraries for browser-compatible PDF text extraction
+- Regex-based transaction detection for dates and amounts
+- Supports multiple date formats (MM/DD/YYYY, YYYY-MM-DD, DD-MM-YYYY)
+- Handles various currency formats
+- Processes all pages of multi-page PDF documents
+- Uses local PDF.js worker file for reliable offline functionality
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Balance Calculation
+- Includes all transactions up to and including the date of death
+- Credits increase balance, debits decrease balance
+- Transactions are sorted chronologically
 
-### `npm run eject`
+## Installation & Development
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```bash
+# Install dependencies
+npm install
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# Start development server
+npm start
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+# Build for production
+npm run build
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Dependencies
 
-## Learn More
+- React 18+
+- TypeScript
+- react-pdf
+- pdfjs-dist
+- date-fns
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Troubleshooting
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### PDF Processing Issues
+If you encounter PDF processing errors:
+1. **Check browser console** for specific error messages
+2. **Ensure PDF is not corrupted** - try with a different PDF file
+3. **Verify PDF contains text** - scanned PDFs may not work
+4. **Check network connectivity** - worker file is served locally
+
+### Common Issues
+- **"Failed to fetch PDF worker"**: Restart the development server
+- **"No transactions found"**: PDF may not contain readable text data
+- **"Invalid date format"**: Ensure date of death is in correct format
+
+## Browser Support
+
+- Chrome 90+
+- Firefox 88+
+- Safari 14+
+- Edge 90+
+
+## File Format Requirements
+
+The application works best with standard bank statement PDFs that contain:
+- Transaction dates in recognizable formats
+- Transaction amounts with currency symbols or plain numbers
+- Transaction descriptions
+
+For optimal results, ensure your PDF contains clearly formatted transaction data.
