@@ -84,7 +84,7 @@ function App() {
     }
 
     // Extract statement period (capture only date range like MM/DD/YY thru MM/DD/YY)
-    const periodRegex = /Statement\s*(?:Period|Dates?)\s*[:\-]?\s*(?:From\s*)?(\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)\s*(?:to|thru|through|–|-|—)\s*(\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)/i;
+    const periodRegex = /Statement\s*(?:Period|Dates?)\s*[-:]?\s*(?:From\s*)?(\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)\s*(?:to|thru|through|–|-|—)\s*(\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)/i;
     const periodMatch = text.match(periodRegex);
     if (periodMatch) {
       accountInfo.statementDates = `${periodMatch[1]} thru ${periodMatch[2]}`;
